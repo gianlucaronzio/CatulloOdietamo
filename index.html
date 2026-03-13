@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catullo · Odi et Amo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #f8f4ee;
+    --surface:   #ffffff;
+    --surface2:  #f2ece0;
+    --surface3:  #ebe3d4;
+    --ink:       #2a2018;
+    --ink-soft:  #5a4e3e;
+    --ink-mute:  #9a8e7e;
+    --crimson:   #a82a1e;
+    --crimson-l: #c44234;
+    --crimson-bg:#fdf0ee;
+    --gold:      #9a6e00;
+    --gold-l:    #b88a10;
+    --gold-bg:   #fdf7e8;
+    --steel:     #2e6080;
+    --steel-l:   #3a7a9e;
+    --steel-bg:  #eaf4f8;
+    --sage:      #3a6e3a;
+    --sage-l:    #4a8a4a;
+    --sage-bg:   #eef6ee;
+    --border:    #ddd4c0;
+    --shadow:    0 2px 10px rgba(42,32,24,0.08);
+    --shadow-lg: 0 6px 28px rgba(42,32,24,0.13);
+    --radius:    12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(168,42,30,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 50%, rgba(46,96,128,0.07) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--crimson), var(--gold), var(--steel), transparent);
+  }
+  .ornament {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    position: relative;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    position: relative;
+    line-height: 1.1;
+  }
+  header h1 .odi   { color: var(--crimson); font-style: italic; }
+  header h1 .et    { color: var(--ink-mute); font-style: normal; font-size: 0.7em; }
+  header h1 .amo   { color: var(--steel); font-style: italic; }
+  header .subtitle {
+    font-size: 0.9rem;
+    color: var(--ink-mute);
+    margin-top: 0.7rem;
+    font-weight: 300;
+    position: relative;
+    letter-spacing: 0.04em;
+  }
+
+  /* tensione grafica odio/amore */
+  .tension-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-top: 1.4rem;
+    position: relative;
+  }
+  .tension-label {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .tension-label.odio { color: var(--crimson); }
+  .tension-label.amore { color: var(--steel); }
+  .tension-line {
+    flex: 1; max-width: 140px; height: 2px;
+    background: linear-gradient(90deg, var(--crimson), transparent);
+  }
+  .tension-line.right {
+    background: linear-gradient(90deg, transparent, var(--steel));
+  }
+  .tension-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 6px rgba(154,110,0,0.4);
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(42,32,24,0.08);
+  }
+  nav button {
+    background: none; border: none;
+    padding: 0.9rem 1.3rem;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--ink-mute);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav button:hover { color: var(--ink); background: var(--surface2); }
+  nav button.active {
+    color: var(--crimson);
+    border-bottom-color: var(--crimson);
+  }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 2rem 1rem; max-width: 880px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ── TESTO ── */
+  .poem-outer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  .poem-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem 3rem;
+    box-shadow: var(--shadow-lg);
+    max-width: 560px;
+    width: 100%;
+    position: relative;
+    text-align: center;
+  }
+  .poem-container::before {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: var(--radius);
+    background: radial-gradient(ellipse at 30% 30%, rgba(192,57,43,0.06), transparent 60%),
+                radial-gradient(ellipse at 70% 70%, rgba(91,143,168,0.06), transparent 60%);
+    pointer-events: none;
+  }
+  .poem-num {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .poem-verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 2;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.2rem;
+  }
+  .poem-verse:last-of-type { margin-bottom: 0; }
+
+  /* colori tematici */
+  .t-odio   { color: var(--crimson);  font-weight: 700; }
+  .t-amore  { color: var(--steel);    font-weight: 700; }
+  .t-dolore { color: var(--gold);     font-weight: 700; }
+  .t-ragione{ color: var(--sage);     font-weight: 700; }
+  .t-fato   { color: var(--ink-soft); font-weight: 700; }
+
+  .legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    margin-top: 1.2rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.2rem;
+    max-width: 560px;
+    width: 100%;
+  }
+  .leg-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--ink-soft); }
+  .leg-dot  { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  /* paradosso card */
+  .paradox-card {
+    background: linear-gradient(135deg, var(--crimson-bg), var(--steel-bg));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.8rem;
+    max-width: 560px;
+    width: 100%;
+    margin-top: 1.2rem;
+    text-align: center;
+  }
+  .paradox-card .label {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 0.6rem;
+  }
+  .paradox-card p {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* ── TRADUZIONE ── */
+  .trad-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .trad-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .trad-col-head {
+    padding: 0.6rem 1.2rem;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-mute);
+    background: var(--surface2);
+  }
+  .trad-col-head:first-child { border-right: 1px solid var(--border); }
+  .trad-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media(max-width:560px){
+    .trad-header, .trad-body { grid-template-columns: 1fr; }
+    .trad-col-head:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+    .trad-left { border-right: none !important; border-bottom: 1px solid var(--border); }
+  }
+  .trad-left {
+    padding: 1.2rem 1.4rem;
+    border-right: 1px solid var(--border);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+  .trad-right {
+    padding: 1.2rem 1.4rem;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--ink);
+    font-weight: 300;
+  }
+  .trad-note {
+    grid-column: 1 / -1;
+    padding: 0.9rem 1.4rem;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--ink-mute);
+    font-style: italic;
+    line-height: 1.65;
+    border-left: 3px solid var(--gold);
+  }
+
+  /* ── ANALISI ── */
+  .analisi-h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .analisi-block { margin-bottom: 2rem; }
+
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
+    gap: 0.8rem;
+  }
+  .word-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    border-left: 4px solid var(--gold);
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .word-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .word-card .lemma {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--crimson);
+    margin-bottom: 0.2rem;
+  }
+  .word-card .forma {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 0.68rem;
+    background: var(--surface2);
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    color: var(--ink-mute);
+    margin-bottom: 0.4rem;
+  }
+  .word-card .significato { font-size: 0.87rem; color: var(--ink-soft); line-height: 1.5; }
+  .word-card .nota { font-size: 0.77rem; color: var(--ink-mute); margin-top: 0.3rem; font-style: italic; }
+  .word-card.verde  { border-left-color: var(--sage); }
+  .word-card.blu    { border-left-color: var(--steel); }
+  .word-card.rosso  { border-left-color: var(--crimson); }
+
+  .costr-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    border-left: 4px solid var(--steel);
+    margin-bottom: 0.8rem;
+    box-shadow: var(--shadow);
+  }
+  .costr-title { font-weight: 700; color: var(--steel); margin-bottom: 0.3rem; font-size: 0.95rem; }
+  .costr-esempio {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--crimson);
+    margin: 0.3rem 0;
+    font-size: 1.05rem;
+  }
+  .costr-spieg { font-size: 0.87rem; color: var(--ink-soft); line-height: 1.6; }
+
+  /* ── TEMI ── */
+  .tema-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .tema-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .tema-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; }
+  .tema-card p + p { margin-top: 0.6rem; }
+  .tema-card .cit {
+    font-size: 0.82rem;
+    color: var(--ink-mute);
+    font-style: italic;
+    margin-top: 0.6rem;
+    padding-left: 0.8rem;
+    border-left: 2px solid var(--border);
+  }
+
+  /* ── METRICA ── */
+  .metrica-intro {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .metrica-intro h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.7rem;
+    color: var(--ink);
+  }
+  .metrica-intro p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; margin-bottom: 0.5rem; }
+  .schema-box {
+    background: var(--surface2);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 0.8rem 1.2rem;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--ink);
+    margin: 0.8rem 0;
+  }
+  .schema-box .schema-label {
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--ink-mute); margin-bottom: 0.3rem;
+  }
+  .legm {
+    display: flex; flex-wrap: wrap; gap: 0.8rem;
+    margin-bottom: 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1.2rem;
+  }
+  .leg-m { display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: var(--ink-soft); }
+  .leg-m strong { font-family: 'Fragment Mono', monospace; }
+
+  .verso-metrico {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .verso-header { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.7rem; }
+  .verso-num { font-family: 'Fragment Mono', monospace; font-size: 0.68rem; color: var(--ink-mute); min-width: 1.5rem; flex-shrink: 0; }
+  .verso-testo { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.12rem; line-height: 1.7; flex: 1; }
+  .acc-l { color: var(--crimson); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--crimson); }
+  .acc-b { color: var(--steel); }
+  .ces  { display: inline-block; width: 2px; height: 1em; background: var(--gold); margin: 0 3px -2px; border-radius: 1px; vertical-align: middle; opacity: 0.7; }
+  .verso-scansione { font-family: 'Fragment Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); padding: 0.3rem 0.6rem; background: var(--surface2); border-radius: 5px; margin-bottom: 0.5rem; display: inline-block; letter-spacing: 0.05em; }
+  .verso-nota { font-size: 0.83rem; color: var(--ink-mute); font-style: italic; line-height: 1.55; border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.4rem; }
+
+  /* ── QUIZ ── */
+  .quiz-header { text-align: center; margin-bottom: 2rem; }
+  .quiz-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--ink); margin-bottom: 0.3rem; }
+  .progress-bar-wrap { background: var(--border); border-radius: 99px; height: 5px; margin: 1rem 0 0.5rem; overflow: hidden; }
+  .progress-bar { background: linear-gradient(90deg, var(--crimson), var(--steel)); height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+  .quiz-counter { font-family: 'Fragment Mono', monospace; font-size: 0.75rem; color: var(--ink-mute); }
+
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 1.2rem;
+  }
+  .quiz-qnum { font-family: 'Fragment Mono', monospace; font-size: 0.68rem; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .quiz-q { font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; line-height: 1.65; color: var(--ink); margin-bottom: 1.3rem; }
+  .quiz-q em { color: var(--crimson); }
+
+  .options { display: flex; flex-direction: column; gap: 0.65rem; }
+  .opt-btn {
+    background: var(--surface2); border: 1.5px solid var(--border);
+    border-radius: 9px; padding: 0.8rem 1.1rem;
+    text-align: left; font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem; cursor: pointer; transition: all 0.18s;
+    color: var(--ink); display: flex; align-items: center; gap: 0.8rem;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-bg); transform: translateX(3px); }
+  .opt-btn.correct { border-color: var(--sage); background: var(--sage-bg); color: var(--sage-l); font-weight: 600; }
+  .opt-btn.wrong   { border-color: var(--crimson); background: var(--crimson-bg); color: var(--crimson-l); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter {
+    font-family: 'Fragment Mono', monospace; font-size: 0.75rem; font-weight: 700;
+    background: var(--surface3); border-radius: 5px; width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.18s, color 0.18s;
+  }
+  .opt-btn.correct .opt-letter { background: var(--sage); color: #000; }
+  .opt-btn.wrong .opt-letter   { background: var(--crimson); color: #fff; }
+
+  .quiz-feedback {
+    margin-top: 1rem; padding: 1rem 1.2rem; border-radius: 9px;
+    font-size: 0.88rem; line-height: 1.6; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: var(--sage-bg); border-left: 4px solid var(--sage); color: var(--sage-l); }
+  .quiz-feedback.no { background: var(--crimson-bg); border-left: 4px solid var(--crimson); color: var(--crimson-l); }
+
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; }
+  .nav-btn {
+    background: var(--ink); color: var(--bg); border: none;
+    border-radius: 9px; padding: 0.65rem 1.4rem;
+    font-family: 'Crimson Pro', serif; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: background 0.18s, transform 0.15s;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-btn:hover { background: var(--crimson-l); transform: translateY(-1px); }
+  .nav-btn:disabled { background: var(--surface3); color: var(--ink-mute); cursor: default; transform: none; }
+  .nav-btn.secondary { background: var(--surface); color: var(--ink); border: 1.5px solid var(--border); }
+  .nav-btn.secondary:hover { background: var(--surface2); border-color: var(--gold); }
+
+  .score-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 2.5rem 2rem;
+    text-align: center; display: none; box-shadow: var(--shadow-lg);
+  }
+  .score-panel.show { display: block; }
+  .score-big { font-family: 'Cormorant Garamond', serif; font-size: 4rem; color: var(--gold); line-height: 1; margin: 1rem 0; }
+  .score-panel p { color: var(--ink-mute); margin-bottom: 1rem; font-size: 0.95rem; }
+  .score-panel .reset-btn {
+    background: var(--crimson); color: #fff; border: none;
+    border-radius: 9px; padding: 0.75rem 2rem;
+    font-family: 'Crimson Pro', serif; font-size: 1rem; font-weight: 600;
+    cursor: pointer; margin-top: 1rem; transition: transform 0.15s, background 0.15s;
+  }
+  .score-panel .reset-btn:hover { transform: scale(1.03); background: var(--crimson-l); }
+
+  @media(max-width:480px){
+    nav button { padding: 0.75rem 0.7rem; font-size: 0.82rem; }
+    .poem-container { padding: 1.5rem 1.2rem; }
+    .poem-verse { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="ornament">Gaius Valerius Catullus · Carmina LXXXV</p>
+  <h1>
+    <span class="odi">Odi</span>
+    <span class="et"> et </span>
+    <span class="amo">amo</span>
+  </h1>
+  <div class="tension-bar">
+    <span class="tension-label odio">Odio</span>
+    <div class="tension-line"></div>
+    <div class="tension-dot"></div>
+    <div class="tension-line right"></div>
+    <span class="tension-label amore">Amore</span>
+  </div>
+  <p class="subtitle">Analisi interattiva per il liceo · Carme 85</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('testo')">📜 Testo</button>
+  <button onclick="showSection('traduzione')">🔤 Traduzione</button>
+  <button onclick="showSection('analisi')">🔍 Analisi</button>
+  <button onclick="showSection('temi')">💡 Temi</button>
+  <button onclick="showSection('metrica')">🎵 Metrica</button>
+  <button onclick="showSection('quiz')">✏️ Quiz</button>
+</nav>
+
+<!-- ══════════════════ TESTO ══════════════════ -->
+<div class="section active" id="testo">
+
+  <div class="poem-outer">
+    <div class="poem-container">
+      <div class="poem-num">Carmina LXXXV</div>
+      <div class="poem-verse">
+        <span class="t-odio">Ōdī</span> et <span class="t-amore">amō</span>.
+        <span class="t-ragione">Quārē id faciam</span>,
+        <span class="t-fato">fortasse requīris</span>.
+      </div>
+      <div class="poem-verse">
+        <span class="t-fato">Nescio</span>,
+        <span class="t-ragione">sed fierī</span>
+        <span class="t-dolore">sentiō</span>
+        et <span class="t-dolore">excrucior</span>.
+      </div>
+    </div>
+
+    <div class="legenda">
+      <strong style="font-size:0.78rem;color:var(--ink-mute);width:100%;margin-bottom:0.2rem;">Temi:</strong>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--crimson)"></span><span class="t-odio">odio</span></span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--steel)"></span><span class="t-amore">amore</span></span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--gold)"></span><span class="t-dolore">dolore / tormento</span></span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--sage)"></span><span class="t-ragione">ragione / domanda</span></span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--ink-mute)"></span><span class="t-fato">ignoto / fato</span></span>
+    </div>
+
+    <div class="paradox-card">
+      <div class="label">Il paradosso in cifre</div>
+      <p>Due versi · undici parole · una contraddizione insanabile.<br>
+      Il carme più breve di Catullo è forse il più studiato della letteratura latina.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TRADUZIONE ══════════════════ -->
+<div class="section" id="traduzione">
+
+  <!-- VERSO 1 -->
+  <div class="trad-block">
+    <div class="trad-header">
+      <div class="trad-col-head">Latino · v. 1</div>
+      <div class="trad-col-head">Traduzione · v. 1</div>
+    </div>
+    <div class="trad-body">
+      <div class="trad-left">Ōdī et amō. Quārē id faciam,<br>fortasse requīris.</div>
+      <div class="trad-right">Odio e amo. Perché lo faccia,<br>forse lo chiedi.</div>
+    </div>
+    <div class="trad-note">🔑 <em>Ōdī et amō</em>: tre parole che aprono il carme con la forza di un pugno. I due verbi sono giustapposti senza congiunzione avversativa («ma»), senza mediazione: la contraddizione esiste, e basta. <em>Quārē id faciam</em>: congiuntivo obliquo nella interrogativa indiretta — «perché lo faccia» e non «perché lo faccio»: la domanda stessa è incerta, ipotetica. <em>Fortasse</em>: «forse» — Catullo non sa nemmeno se l'interlocutore stia davvero chiedendo.</div>
+  </div>
+
+  <!-- VERSO 2 -->
+  <div class="trad-block">
+    <div class="trad-header">
+      <div class="trad-col-head">Latino · v. 2</div>
+      <div class="trad-col-head">Traduzione · v. 2</div>
+    </div>
+    <div class="trad-body">
+      <div class="trad-left">Nescio, sed fieri<br>sentio et excrucior.</div>
+      <div class="trad-right">Non lo so, ma sento<br>che accade e sono torturato.</div>
+    </div>
+    <div class="trad-note">🔑 <em>Nescio</em>: una sola parola, la risposta alla domanda del v. 1. Non è un'ammissione di debolezza: è una dichiarazione filosofica. La ragione non governa l'eros. <em>Sed fieri sentio</em>: non «so che accade» ma «<em>sento</em> che accade» — il verbo <em>sentio</em> marca la sede del sapere nel corpo, non nella mente. <em>Excrucior</em>: «sono torturato», dal latino <em>crux</em> (croce). La parola più forte e fisica del carme, lasciata per ultima: il tormento è la conclusione, non il punto di partenza.</div>
+  </div>
+
+  <!-- TRADUZIONE CONTINUA -->
+  <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem 2rem;margin-top:0.5rem;text-align:center;">
+    <div style="font-family:'Fragment Mono',monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--ink-mute);margin-bottom:1rem;">Traduzione poetica d'insieme</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;line-height:2.2;color:var(--ink);">
+      Odio e amo.<br>
+      Perché lo faccia, forse lo chiedi.<br>
+      Non lo so, ma sento che accade<br>
+      e sono torturato.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ ANALISI ══════════════════ -->
+<div class="section" id="analisi">
+
+  <div class="analisi-block">
+    <h2 class="analisi-h2">📖 Lessico chiave</h2>
+    <div class="word-grid">
+      <div class="word-card rosso">
+        <div class="lemma">ōdī, ōdisse</div>
+        <div class="forma">perf. ind. att. 1ª sing. (verbo difettivo)</div>
+        <div class="significato"><em>Ōdī</em>: odio. Verbo <strong>difettivo</strong>: esiste solo al perfetto e piuccheperfetto, ma con valore di <em>presente</em>. «Odio» come stato presente, non come azione avvenuta.</div>
+        <div class="nota">Che sia un perfetto con valore presente dice già tutto: l'odio non ha inizio né fine, è uno stato permanente e senza storia.</div>
+      </div>
+      <div class="word-card blu">
+        <div class="lemma">amō, -as, amāvī</div>
+        <div class="forma">pres. ind. att. 1ª sing.</div>
+        <div class="significato"><em>Amō</em>: amo. Presente indicativo, azione in corso, reale, certa. Contrapposto a <em>ōdī</em>: due sistemi verbali diversi per la stessa persona.</div>
+        <div class="nota">La differenza di tempo verbale (perfetto vs presente) non è casuale: suggerisce che l'odio ha radici più profonde, più antiche, dell'amore.</div>
+      </div>
+      <div class="word-card">
+        <div class="lemma">quārē</div>
+        <div class="forma">avverbio interrogativo / relativo</div>
+        <div class="significato">«Perché, per quale ragione». Introduce la domanda di chi vuole capire — la voce della razionalità contro il caos dell'emozione.</div>
+        <div class="nota">La domanda è rivolta a un interlocutore immaginario: forse Lesbia, forse un amico, forse Catullo stesso.</div>
+      </div>
+      <div class="word-card">
+        <div class="lemma">fortasse</div>
+        <div class="forma">avverbio di probabilità</div>
+        <div class="significato">«Forse». Introduce incertezza: Catullo non sa nemmeno se la domanda sia stata davvero posta. L'incertezza regna già nel primo verso.</div>
+        <div class="nota">Un avverbio di una sola parola che getta ombra su tutto il carme: niente è certo, nemmeno il fatto che qualcuno stia chiedendo.</div>
+      </div>
+      <div class="word-card rosso">
+        <div class="lemma">nesciō, -īs, -īvī</div>
+        <div class="forma">pres. ind. att. 1ª sing.</div>
+        <div class="significato">«Non so». Risposta immediata alla domanda: la ragione si arrende. <em>Ne-scio</em>: prefisso negativo + <em>scio</em> (so).</div>
+        <div class="nota">È la parola più coraggiosa del carme: un intellettuale come Catullo ammette apertamente di non capire se stesso.</div>
+      </div>
+      <div class="word-card verde">
+        <div class="lemma">sentiō, -īs, sēnsī</div>
+        <div class="forma">pres. ind. att. 1ª sing.</div>
+        <div class="significato">«Sento, percepisco». Il sapere del corpo contro il non-sapere della mente. <em>Fieri sentio</em>: non «capisco» ma «sento nel corpo che accade».</div>
+        <div class="nota">Chiave filosofica: <em>sentio</em> sposta il centro della conoscenza dalla mente al corpo. Il corpo sa ciò che la mente ignora.</div>
+      </div>
+      <div class="word-card rosso">
+        <div class="lemma">excrucior, -āris</div>
+        <div class="forma">pres. ind. pass. 1ª sing.</div>
+        <div class="significato">«Sono torturato, sono crocifisso». Da <em>crux, crucis</em> (croce). La metafora fisica del tormento: il dolore è concreto, corporeo, non metaforico.</div>
+        <div class="nota">Forma passiva: Catullo non è soggetto attivo del proprio tormento — lo <em>subisce</em>. È nelle mani di una forza che non controlla.</div>
+      </div>
+      <div class="word-card verde">
+        <div class="lemma">fīō, fierī, factus sum</div>
+        <div class="forma">inf. pres. pass. (verbo irregolare)</div>
+        <div class="significato">«Accadere, avvenire». <em>Fieri sentio</em>: «sento che accade». Il processo è in atto, non governabile. L'amore-odio <em>accade</em>, non si sceglie.</div>
+        <div class="nota"><em>Fieri</em> è passivo di <em>facio</em>: qualcosa lo «fa» senza che lui possa farci nulla. La passività grammaticale riflette la passività esistenziale.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="analisi-block">
+    <h2 class="analisi-h2">🏗️ Costruzioni sintattiche</h2>
+    <div class="costr-card">
+      <div class="costr-title">Interrogativa indiretta + congiuntivo obliquo</div>
+      <div class="costr-esempio">Quārē id faciam [requīris]</div>
+      <div class="costr-spieg">«Perché lo faccia» — la proposizione dipende dal verbo di domanda <em>requīris</em>. Il congiuntivo presente <em>faciam</em> esprime l'obliquità del discorso indiretto. Non è «perché lo faccio» (realtà oggettiva) ma «perché lo faccia» (domanda indiretta, incerta). La sottigliezza grammaticale rispecchia l'incertezza psicologica.</div>
+    </div>
+    <div class="costr-card">
+      <div class="costr-title">Accusativo + infinito (infinitiva soggettiva)</div>
+      <div class="costr-esempio">fieri sentio</div>
+      <div class="costr-spieg"><em>Sentio</em> (verbo di percezione) regge l'accusativo + infinito. Il soggetto dell'infinitiva è <em>id</em> (= lo stesso stato di odio-amore), sottinteso. La costruzione collega il verbo della percezione corporea (<em>sentio</em>) al processo che accade senza controllo (<em>fieri</em> = passivo di <em>facio</em>).</div>
+    </div>
+    <div class="costr-card">
+      <div class="costr-title">Verbo difettivo con valore di presente</div>
+      <div class="costr-esempio">Ōdī (= odio, ora)</div>
+      <div class="costr-spieg"><em>Ōdī</em> è perfetto indicativo di <em>ōdisse</em>, ma in latino i cosiddetti «perfetti con valore di presente» indicano uno stato attuale risultante da un'azione compiuta. La differenza con <em>amō</em> (presente vero) è sottile ma importante: l'odio ha una storia (qualcosa ha fatto nascere questo stato), l'amore è una forza sempre viva e in atto.</div>
+    </div>
+    <div class="costr-card">
+      <div class="costr-title">Passivo riflesso: <em>excrucior</em></div>
+      <div class="costr-esempio">et excrucior</div>
+      <div class="costr-spieg">Il passivo non ha agente espresso: non è «sono torturato da X» ma semplicemente «sono torturato». L'agente è ignoto, o è la stessa contraddizione interna. La forma passiva trasforma Catullo da soggetto a oggetto della propria sofferenza — coerente con il <em>nescio</em>: chi non capisce, non governa.</div>
+    </div>
+    <div class="costr-card">
+      <div class="costr-title">Asindeto nell'apertura: <em>Ōdī et amō</em></div>
+      <div class="costr-esempio">Ōdī et amō</div>
+      <div class="costr-spieg">La congiunzione <em>et</em> collega due opposti senza avversativa («ma», «eppure», «tuttavia»). L'asindeto avversativo — che ci si aspetterebbe — è volutamente assente. Catullo non dice «odio <em>ma</em> amo» né «odio <em>eppure</em> amo»: dice «odio <em>e</em> amo», mettendo i due sentimenti sullo stesso piano, come se coesistessero naturalmente. Questo è il nucleo paradossale del carme.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════ TEMI ══════════════════ -->
+<div class="section" id="temi">
+
+  <div class="tema-card" style="border-left:4px solid var(--crimson);">
+    <h4><span style="font-size:1.3rem">⚡</span> <span style="color:var(--crimson-l)">1. Il paradosso degli opposti: odio e amore insieme</span></h4>
+    <p>Il Carme 85 è uno dei testi più brevi e più studiati della letteratura latina: due soli versi per esprimere una delle contraddizioni più universali dell'esperienza umana. <em>Ōdī et amō</em> non è un ossimoro retorico: è una dichiarazione di realtà psicologica. I due sentimenti non si escludono — coesistono, si alimentano a vicenda, si intensificano reciprocamente.</p>
+    <p>Nella tradizione poetica precedente (e anche nella lirica greca, da Saffo a Teocrito) l'amore poteva fare soffrire, ma la compresenza simultanea di odio e amore come <em>stati paralleli e ugualmente veri</em> è una novità catulliana. Non è «amo ma odio» — è «odio <em>e</em> amo», con una congiunzione copulativa che mette i due termini sullo stesso piano ontologico.</p>
+    <div class="cit">Confronto: Saffo, fr. 31 Lobel-Page — «mi pare pari agli dèi quell'uomo che siedendo di fronte a te ti ascolta... il cuore mi si strappa nel petto». Saffo descrive il turbamento fisico dell'amore; Catullo va oltre, aggiungendo l'odio come componente strutturale del sentimento.</div>
+  </div>
+
+  <div class="tema-card" style="border-left:4px solid var(--steel);">
+    <h4><span style="font-size:1.3rem">🧠</span> <span style="color:var(--steel-l)">2. La crisi della ragione di fronte all'eros</span></h4>
+    <p>La struttura del carme è quella di una quaestio filosofica che si autodistrugge. Il v. 1 pone la domanda razionale: <em>quārē id faciam?</em> («perché lo faccia?»). Il v. 2 risponde: <em>nescio</em> («non lo so»). La ragione — strumento fondamentale della cultura romana, pilastro della filosofia stoica — si arrende davanti all'eros.</p>
+    <p>Questo non è nichilismo né rassegnazione: è una scoperta psicologica precisa. Il sapere del corpo (<em>sentio</em>) sostituisce il sapere della mente. Catullo anticipa di duemila anni intuizioni che la psicoanalisi moderna chiamerebbe «inconscio»: ci sono forze dentro di noi che agiscono indipendentemente dalla nostra volontà e comprensione.</p>
+    <div class="cit">Riferimento filosofico: la tradizione epicurea insiste sul ruolo delle passioni e delle sensazioni fisiche come forme di conoscenza. Catullo, influenzato da questa corrente, fa del corpo la sede del vero sapere emotivo.</div>
+  </div>
+
+  <div class="tema-card" style="border-left:4px solid var(--gold);">
+    <h4><span style="font-size:1.3rem">💀</span> <span style="color:var(--gold-l)">3. <em>Excrucior</em> — il corpo come luogo del tormento</span></h4>
+    <p>La parola finale del carme — <em>excrucior</em> — è di una fisicità estrema. Deriva da <em>crux</em>, la croce: il supplizio più atroce del mondo romano. Non è una metafora leggera: è l'immagine di un corpo che viene dilaniato, disteso, torturato. Catullo non dice «sono triste» o «soffro»: dice «sono crocifisso».</p>
+    <p>La posizione finale è fondamentale. Il carme costruisce una progressione: prima la contraddizione intellettuale (<em>ōdī et amō</em>), poi la confessione di impotenza razionale (<em>nescio</em>), infine l'esplosione fisica del dolore (<em>excrucior</em>). Il corpo è l'ultima parola. È lì che tutto si risolve — o meglio, non si risolve.</p>
+    <div class="cit">Stilistica: <em>excrucior</em> è anche l'unica forma passiva del carme. Tutti gli altri verbi sono attivi o intransitivi: Catullo agisce, chiede, sente. Solo nel dolore finale diventa passivo: è fatto oggetto del proprio tormento.</div>
+  </div>
+
+  <div class="tema-card" style="border-left:4px solid var(--sage);">
+    <h4><span style="font-size:1.3rem">🎭</span> <span style="color:var(--sage-l)">4. L'interlocutore misterioso: chi è il <em>tu</em>?</span></h4>
+    <p>Il carme è costruito come una risposta: Catullo parla a un «tu» (<em>requīris</em> = «[tu] chiedi»). Ma chi è questo interlocutore? La critica ha proposto tre ipotesi principali. La prima vede in esso <strong>Lesbia</strong> stessa — Clodia Metelli, l'amata che ha tradito e deluso Catullo: il dialogo sarebbe allora una confessione rivolta direttamente a lei. La seconda ipotesi vede un <strong>amico</strong>, forse Gallo o Licinio, che ha chiesto ragione del comportamento del poeta. La terza, forse la più affascinante, vede nell'interlocutore <strong>Catullo stesso</strong>: un poeta che si interroga, si mette alla prova, si esamina con la fredda lucidità di chi vuole capire e non riesce.</p>
+    <p>L'ambiguità è probabilmente intenzionale: il carme funziona in tutti e tre i casi, e ogni lettura aggiunge uno strato di significato.</p>
+  </div>
+
+  <div class="tema-card" style="border-left:4px solid var(--ink-soft);">
+    <h4><span style="font-size:1.3rem">🔄</span> <span style="color:var(--ink-soft)">5. Il contesto biografico: Lesbia e la fine di un amore</span></h4>
+    <p>Il Carme 85 appartiene quasi certamente alla <strong>fase finale</strong> della relazione di Catullo con Lesbia-Clodia. I carmi del <em>Liber</em> mostrano una progressione tragica: dall'entusiasmo del Carme V (<em>vivamus et amemus</em>) al dolore lacerante dell'85. Nel mezzo ci sono tradimenti, riconciliazioni, speranze deluse.</p>
+    <p>Lesbia era <strong>Clodia Metelli</strong>, moglie del console Quinto Cecilio Metello Celere, donna di straordinaria personalità, colta e spregiudicata. La relazione con Catullo — poeta squattrinato di provincia, lei aristocratica di Roma — era socialmente impossibile e emotivamente devastante. La scoperta dei tradimenti di lei è il motore psicologico della maggior parte dei carmi di rottura.</p>
+    <div class="cit">Confronto con il Carme 76: <em>«Si qua recordanti benefacta priora voluptas / est homini...»</em> — Catullo cerca di «guarire» razionalmente dall'amore per Lesbia, invocando gli dèi. L'85 è più radicale: non chiede guarigione, constata il tormento.</div>
+  </div>
+
+  <div class="tema-card" style="border-left:4px solid var(--crimson);">
+    <h4><span style="font-size:1.3rem">🏛️</span> <span style="color:var(--crimson-l)">6. Fortuna del carme: due millenni di riscritture</span></h4>
+    <p>Nessun altro testo latino di due soli versi ha avuto una fortuna critica e artistica paragonabile. <em>Odi et amo</em> è stato tradotto, imitato, citato, musicato e reinterpretato da poeti di ogni epoca. Nel Medioevo veniva usato come esempio retorico del paradosso. Nel Rinascimento, Petrarca ne fece il modello dell'<em>antitesi amorosa</em> che attraversa tutto il <em>Canzoniere</em> (<em>«Pace non trovo, et non ho da far guerra»</em>). Nel Novecento, è diventato il testo fondante della psicologia dell'ambivalenza emotiva.</p>
+    <p>La brevità estrema è parte della grandezza: Catullo non spiega, non elabora, non consola. Dichiara e tace. Questa reticenza — questo <em>nescio</em> che chiude la porta alla comprensione — è esattamente ciò che rende il carme universale: ognuno può riempire il silenzio con la propria esperienza.</p>
+  </div>
+
+</div>
+
+<!-- ══════════════════ METRICA ══════════════════ -->
+<div class="section" id="metrica">
+
+  <!-- LINK LETTURA METRICA -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.4rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;box-shadow:var(--shadow-lg);">
+    <span style="font-size:1.5rem">🎧</span>
+    <div style="flex:1;min-width:180px;">
+      <div style="font-family:'Fragment Mono',monospace;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:0.2rem;">Ascolta la lettura metrica</div>
+      <div style="color:var(--ink-soft);font-size:0.88rem;font-weight:300;">Pronuncia restituta · distico elegiaco</div>
+    </div>
+    <a href="https://www.youtube.com/results?search_query=catullo+carme+85+odi+et+amo+lettura+metrica+distico+elegiaco" target="_blank" rel="noopener"
+       style="background:var(--crimson);color:#fff;text-decoration:none;border-radius:8px;padding:0.5rem 1rem;font-family:'Crimson Pro',serif;font-size:0.88rem;font-weight:600;white-space:nowrap;">
+      ▶ Lettura metrica
+    </a>
+    <a href="https://www.youtube.com/results?search_query=catullo+odi+et+amo+pronuncia+restituta+latina" target="_blank" rel="noopener"
+       style="background:transparent;color:var(--gold);text-decoration:none;border:1.5px solid var(--gold);border-radius:8px;padding:0.45rem 0.9rem;font-family:'Crimson Pro',serif;font-size:0.88rem;font-weight:600;white-space:nowrap;">
+      🔎 Pronuncia restituta
+    </a>
+  </div>
+
+  <div class="metrica-intro">
+    <h3>Metro: il distico elegiaco</h3>
+    <p>Il Carme 85 è scritto in <strong>distico elegiaco</strong>, il metro tipico della poesia elegiaca latina (Tibullo, Properzio, Ovidio, e lo stesso Catullo nei carmi più riflessivi). È composto da due versi alternati: un <strong>esametro dattilico</strong> (v. 1) e un <strong>pentametro dattilico</strong> (v. 2).</p>
+    <div class="schema-box">
+      <div class="schema-label">Esametro dattilico (v. 1)</div>
+      — ⌣⌣ | — ⌣⌣ | — ⌣⌣ | — ⌣⌣ | — ⌣⌣ | — ×
+    </div>
+    <div class="schema-box" style="margin-top:0.5rem;">
+      <div class="schema-label">Pentametro dattilico (v. 2)</div>
+      — ⌣⌣ | — ⌣⌣ | — ‖ — ⌣⌣ | — ⌣⌣ | —
+    </div>
+    <p>Nell'esametro i dattili (– ⌣ ⌣) possono essere sostituiti da spondei (– –). Il pentametro ha una <strong>dieresi obbligatoria</strong> al centro, dopo la terza sillaba lunga, che divide il verso in due emistichi simmetrici.</p>
+    <p>La scelta del distico elegiaco non è casuale: è il metro della <em>riflessione</em> e del <em>dolore d'amore</em>, contrapposto all'endecasillabo faleceo vivace del Carme V. Il ritmo è più lento, più meditato, più dolente.</p>
+  </div>
+
+  <div class="legm">
+    <strong style="font-size:0.8rem;color:var(--ink-mute);width:100%;margin-bottom:0.2rem">Legenda:</strong>
+    <span class="leg-m"><strong style="color:var(--crimson)">—</strong> sillaba lunga</span>
+    <span class="leg-m"><strong style="color:var(--steel)">⌣</strong> sillaba breve</span>
+    <span class="leg-m"><strong style="color:var(--gold)">|</strong> divisione di piede</span>
+    <span class="leg-m"><span style="display:inline-block;width:2px;height:0.9em;background:var(--gold);border-radius:1px;vertical-align:middle;margin:0 3px"></span> cesura</span>
+    <span class="leg-m"><strong style="text-decoration:underline;color:var(--crimson)">sillaba</strong> ictus</span>
+  </div>
+
+  <!-- VERSO 1: esametro -->
+  <div class="verso-metrico">
+    <div class="verso-header">
+      <span class="verso-num">1</span>
+      <span class="verso-testo">
+        <span class="acc-l">Ō</span><span class="acc-b">dī</span> |
+        <span class="acc-l">et</span> <span class="acc-l">ā</span><span class="acc-b">mō</span> |
+        <span class="ces"></span>
+        <span class="acc-l">Quā</span><span class="acc-b">re</span> |
+        <span class="acc-l">id</span> <span class="acc-b">fa</span><span class="acc-b">ci</span><span class="acc-l">am</span> |
+        <span class="ces"></span>
+        <span class="acc-l">for</span><span class="acc-b">tas</span><span class="acc-b">se</span> |
+        <span class="acc-l">re</span><span class="acc-b">quī</span><span class="acc-l">ris</span>
+      </span>
+    </div>
+    <div class="verso-scansione">Esametro: — — | — — | ‖ — ⌣⌣ | — ⌣⌣ | ‖ — ⌣⌣ | — —</div>
+    <div class="verso-nota">Il verso si apre con due spondei (<em>ōdī et āmō</em>): peso, lentezza, solennità. I quattro monosillabi o quasi-monosillabi iniziali danno l'impressione di quattro colpi. La cesura pentemimera dopo <em>amō</em> separa nettamente la contraddizione (<em>ōdī et amō</em>) dalla domanda razionale (<em>quārē id faciam</em>). Il ritmo accelera leggermente nella seconda metà: i dattilos di <em>fortasse requīris</em> portano quasi un tono di sfida.</div>
+  </div>
+
+  <!-- VERSO 2: pentametro -->
+  <div class="verso-metrico">
+    <div class="verso-header">
+      <span class="verso-num">2</span>
+      <span class="verso-testo">
+        <span class="acc-l">Nes</span><span class="acc-b">ci</span><span class="acc-b">o</span> |
+        <span class="acc-l">sed</span> <span class="acc-b">fi</span><span class="acc-b">e</span> |
+        <span class="acc-l">rī</span>
+        <span class="ces"></span>
+        <span class="acc-l">sen</span><span class="acc-b">ti</span><span class="acc-b">o</span> |
+        <span class="acc-l">et</span> <span class="acc-b">ex</span><span class="acc-b">cru</span> |
+        <span class="acc-l">ci</span><span class="acc-b">or</span>
+      </span>
+    </div>
+    <div class="verso-scansione">Pentametro: — ⌣⌣ | — ⌣⌣ | — ‖ — ⌣⌣ | — ⌣⌣ | —</div>
+    <div class="verso-nota">Il pentametro ha la <strong>dieresi obbligatoria</strong> dopo il terzo piede — qui tra <em>fieri</em> e <em>sentio</em>. Questa pausa al centro del verso mima perfettamente la struttura del pensiero: prima la resa della ragione (<em>nescio, sed fieri</em>), poi la constatazione fisica (<em>sentio et excrucior</em>). La parola finale <em>excrucior</em> porta l'ictus sull'ultima sillaba lunga: un verso che finisce in modo pesante, come un peso che cade. Il pentametro è tradizionalmente il verso «di risposta» nell'elegia — e qui risponde, tristemente, a tutto.</div>
+  </div>
+
+  <div class="metrica-intro" style="margin-top:1rem;border-left:4px solid var(--gold);background:var(--gold-bg);">
+    <h3 style="color:var(--gold)">💡 Perché il distico elegiaco e non il faleceo?</h3>
+    <p>Il confronto con il Carme V è illuminante. L'endecasillabo faleceo del Carme V è un metro <em>vivace, danzante, incalzante</em>: si presta ai numeri ossessivi dei baci, all'esuberanza della sfida ai moralisti. Il distico elegiaco dell'85 è tutt'altro: è <em>lento, pesante, bipartito</em>. L'esametro pone, il pentametro risponde — e la risposta è sempre più breve, più chiusa, più definitiva dell'esametro.</p>
+    <p>Questa bipartizione strutturale rispecchia il contenuto: il v. 1 pone la domanda (esametro = apertura), il v. 2 la nega (pentametro = chiusura). Il metro non è decorazione: è pensiero.</p>
+  </div>
+</div>
+
+<!-- ══════════════════ QUIZ ══════════════════ -->
+<div class="section" id="quiz">
+  <div style="max-width:700px;margin:0 auto;">
+    <div class="quiz-header">
+      <h2>Mettiti alla prova!</h2>
+      <p style="color:var(--ink-mute);font-size:0.9rem;">20 domande sul Carme 85 di Catullo</p>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar" style="width:5%"></div>
+      </div>
+      <div class="quiz-counter" id="quiz-counter">Domanda 1 di 20</div>
+    </div>
+
+    <div class="quiz-card" id="quiz-card">
+      <div class="quiz-qnum" id="q-num">Domanda 1</div>
+      <div class="quiz-q" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+      <div class="quiz-feedback" id="q-feedback"></div>
+    </div>
+
+    <div class="score-panel" id="score-panel">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--ink);">Il tuo punteggio finale</p>
+      <div class="score-big" id="score-num">0/20</div>
+      <p id="score-msg"></p>
+      <button class="reset-btn" onclick="resetQuiz()">🔄 Ricomincia il quiz</button>
+    </div>
+
+    <div class="quiz-nav" id="quiz-nav">
+      <button class="nav-btn secondary" id="btn-prev" onclick="prevQ()" disabled>← Indietro</button>
+      <button class="nav-btn" id="btn-next" onclick="nextQ()" disabled>Avanti →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAV ──
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── QUIZ DATA ──
+const questions = [
+  {
+    q:"A quale numero è il Carme 85 nella raccolta di Catullo?",
+    opts:["LXXV","LXXX","LXXXV","XC"],
+    ans:2,
+    exp:"Il Carme 85 corrisponde al numero romano LXXXV nella raccolta catulliana. È uno dei carmi più brevi e celebri dell'intera letteratura latina."
+  },
+  {
+    q:"Quanti versi compone il Carme 85?",
+    opts:["Un solo verso","Due versi","Tre versi","Cinque versi"],
+    ans:1,
+    exp:"Il Carme 85 è composto da soli due versi: un esametro dattilico e un pentametro dattilico, che insieme formano un distico elegiaco."
+  },
+  {
+    q:"Qual è il metro del Carme 85?",
+    opts:["Endecasillabo faleceo","Trimetro giambico","Distico elegiaco","Alcaico"],
+    ans:2,
+    exp:"Il Carme 85 è scritto in distico elegiaco, composto da un esametro dattilico (v. 1) e un pentametro dattilico (v. 2). È il metro tipico della poesia elegiaca latina."
+  },
+  {
+    q:"Quale caratteristica grammaticale ha il verbo <em>ōdī</em>?",
+    opts:["È un imperativo presente","È un verbo difettivo: esiste solo al perfetto ma ha valore di presente","È un congiuntivo esortativo","È un futuro anteriore"],
+    ans:1,
+    exp:"Ōdī è un verbo difettivo (da ōdisse): esiste solo nelle forme del perfetto e piuccheperfetto, ma con valore semantico di presente. Significa «odio ora», non «ho odiato in passato»."
+  },
+  {
+    q:"Con quale congiunzione Catullo unisce <em>ōdī</em> e <em>amō</em>?",
+    opts:["sed (ma)","tamen (tuttavia)","et (e)","aut (o)"],
+    ans:2,
+    exp:"Catullo usa et, congiunzione copulativa, non un'avversativa. Non dice «odio ma amo» bensì «odio e amo», mettendo i due sentimenti sullo stesso piano senza mediazione o attenuazione."
+  },
+  {
+    q:"Cosa significa <em>excrucior</em>?",
+    opts:["Mi interrogo","Sono triste","Sono torturato / crocifisso (da crux, croce)","Mi allontano"],
+    ans:2,
+    exp:"Excrucior deriva da crux (croce) e indica il tormento più estremo. È il supplizio della crocifissione applicato in senso metaforico al dolore d'amore — la parola più fisica e violenta del carme."
+  },
+  {
+    q:"In quale forma verbale è <em>excrucior</em>?",
+    opts:["Attivo","Passivo","Riflessivo","Deponente"],
+    ans:1,
+    exp:"Excrucior è presente indicativo passivo: «sono torturato». La forma passiva è significativa: Catullo diventa oggetto del proprio tormento, non soggetto. Non controlla la propria sofferenza."
+  },
+  {
+    q:"Cosa esprime <em>nescio</em> nel contesto del carme?",
+    opts:["Un'affermazione di forza","La resa della ragione di fronte all'eros","Un invito all'interlocutore","Un ricordo del passato"],
+    ans:1,
+    exp:"Nescio («non so») è la risposta alla domanda del v. 1. È la confessione che la ragione non governa l'amore: pur essendo un poeta e intellettuale, Catullo ammette di non capire se stesso."
+  },
+  {
+    q:"Quale figura retorica è alla base di <em>ōdī et amō</em>?",
+    opts:["Metafora","Anafora","Paradosso (ossimoro)","Iperbole"],
+    ans:2,
+    exp:"Ōdī et amō è un paradosso (o ossimoro allargato): la coesistenza simultanea di due sentimenti opposti nella stessa persona, presentata come realtà psicologica vera e non come semplice ornamento retorico."
+  },
+  {
+    q:"Quale tipo di proposizione è <em>quārē id faciam</em>?",
+    opts:["Causale","Interrogativa indiretta con congiuntivo obliquo","Relativa","Temporale"],
+    ans:1,
+    exp:"Quārē id faciam è un'interrogativa indiretta dipendente da requīris. Il congiuntivo presente faciam esprime l'obliquità del discorso indiretto: «perché lo faccia» (non «perché lo faccio»)."
+  },
+  {
+    q:"Quale costruzione grammaticale è <em>fieri sentio</em>?",
+    opts:["Gerundivo di necessità","Accusativo + infinito (infinitiva)","Ablativo assoluto","Cum narrativo"],
+    ans:1,
+    exp:"Fieri sentio è una costruzione accusativo + infinito (infinitiva). Sentio (verbo di percezione) regge l'infinito fieri (passivo di facio). Il soggetto dell'infinitiva è id (sottinteso)."
+  },
+  {
+    q:"Cosa significa <em>fortasse</em>?",
+    opts:["Certamente","Forse","Subito","Sempre"],
+    ans:1,
+    exp:"Fortasse è un avverbio di probabilità che significa «forse». La sua presenza introduce incertezza già nel primo verso: Catullo non sa nemmeno se l'interlocutore stia davvero chiedendo."
+  },
+  {
+    q:"Chi è quasi certamente la donna dietro il nome di Lesbia nei carmi di Catullo?",
+    opts:["Livia, moglie di Augusto","Terentia, moglie di Cicerone","Clodia Metelli, moglie di un console romano","Fulvia, moglie di Marco Antonio"],
+    ans:2,
+    exp:"Lesbia è il nome poetico scelto da Catullo per Clodia Metelli, moglie del console Quinto Cecilio Metello Celere. La scelta del nome Lesbia allude a Saffo, la grande poetessa dell'isola di Lesbo."
+  },
+  {
+    q:"In quale fase del rapporto con Lesbia si colloca verosimilmente il Carme 85?",
+    opts:["All'inizio, quando Catullo si innamora","Nella fase felice dell'amore corrisposto","Nella fase finale, dopo i tradimenti","Dopo la morte di Lesbia"],
+    ans:2,
+    exp:"Il Carme 85 è collocato dalla critica nella fase finale e più tormentata del rapporto, quando i tradimenti di Lesbia hanno trasformato l'amore in una miscela di odio e amore insanabile."
+  },
+  {
+    q:"Qual è la differenza metrica tra il Carme 85 e il Carme 5 (Vivamus et amemus)?",
+    opts:["Non c'è differenza, usano lo stesso metro","Il Carme 85 usa il distico elegiaco, il Carme 5 l'endecasillabo faleceo","Il Carme 85 è in esametri epici, il Carme 5 in giambi","Il Carme 85 è in trimetri, il Carme 5 in pentametri"],
+    ans:1,
+    exp:"Il Carme 5 usa l'endecasillabo faleceo, vivace e danzante. Il Carme 85 usa il distico elegiaco, più lento e meditato. La scelta metrica rispecchia il tono: gioioso nel 5, dolente nell'85."
+  },
+  {
+    q:"Cosa caratterizza il pentametro dattilico rispetto all'esametro?",
+    opts:["Ha sei piedi completi come l'esametro","Ha una dieresi obbligatoria al centro che lo divide in due emistichi simmetrici","È sempre più lungo dell'esametro","Non ammette spondei"],
+    ans:1,
+    exp:"Il pentametro ha una dieresi obbligatoria (pausa fissa) dopo il terzo piede, che divide il verso in due emistichi simmetrici. Questa struttura bipartita rispecchia il contenuto del v. 2: nescio (prima metà) / sentio et excrucior (seconda metà)."
+  },
+  {
+    q:"Quale filosofia influenza l'idea che il corpo «sappia» più della mente (<em>fieri sentio</em>)?",
+    opts:["Lo stoicismo, che esalta la ragione sopra tutto","L'epicureismo, che valorizza le sensazioni come forme di conoscenza","Il platonismo, che separa anima e corpo","Il pitagorismo, che crede nella reincarnazione"],
+    ans:1,
+    exp:"L'epicureismo valorizza le sensazioni fisiche come fonti di conoscenza affidabili. Sentio («sento nel corpo») contrapposto a nescio («non so razionalmente») rispecchia questa epistemologia: il corpo sa ciò che la mente ignora."
+  },
+  {
+    q:"Il poeta rinascimentale che ha ripreso il paradosso di <em>ōdī et amō</em> nel suo Canzoniere è:",
+    opts:["Dante Alighieri","Giovanni Boccaccio","Francesco Petrarca","Ludovico Ariosto"],
+    ans:2,
+    exp:"Petrarca sviluppa il paradosso catulliano dell'antitesi amorosa in tutto il Canzoniere. Il celebre sonetto «Pace non trovo, et non ho da far guerra» è il diretto erede di ōdī et amō."
+  },
+  {
+    q:"Perché Catullo usa il nome poetico «Lesbia» per la sua amata?",
+    opts:["Perché la donna viveva nell'isola di Lesbo","Per alludere a Saffo, la grande poetessa dell'isola di Lesbo, modello della lirica d'amore","Perché Lesbia era il suo vero nome","Per rispettare la sua privacy in un documento ufficiale"],
+    ans:1,
+    exp:"Il nome Lesbia allude a Saffo di Lesbo, la massima poetessa greca dell'eros. Catullo si pone così nella tradizione della lirica amorosa greca, presentandosi come il «Saffo romano»."
+  },
+  {
+    q:"Quante parole compone l'intero Carme 85?",
+    opts:["Sette","Nove","Undici","Tredici"],
+    ans:2,
+    exp:"Il Carme 85 è composto da undici parole in tutto: Ōdī / et / amō / Quārē / id / faciam / fortasse / requīris // Nescio / sed / fieri / sentio / et / excrucior. La sua densità semantica per parola è straordinaria."
+  }
+];
+
+let current = 0, answered = [], scores = new Array(20).fill(null);
+
+function renderQ(idx){
+  const q = questions[idx];
+  document.getElementById('q-num').textContent = `Domanda ${idx+1}`;
+  document.getElementById('q-text').innerHTML = q.q;
+  document.getElementById('quiz-counter').textContent = `Domanda ${idx+1} di ${questions.length}`;
+  document.getElementById('progress-bar').style.width = `${((idx+1)/questions.length)*100}%`;
+
+  const opts = document.getElementById('q-options');
+  opts.innerHTML = '';
+  ['A','B','C','D'].forEach((l,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-letter">${l}</span>${q.opts[i]}`;
+    btn.onclick = ()=>selectOpt(i,idx);
+    opts.appendChild(btn);
+  });
+
+  const fb = document.getElementById('q-feedback');
+  fb.className = 'quiz-feedback';
+  fb.textContent = '';
+
+  if(scores[idx]!==null){
+    const ch = answered[idx];
+    const btns = opts.querySelectorAll('.opt-btn');
+    btns.forEach(b=>b.disabled=true);
+    btns[q.ans].classList.add('correct');
+    if(ch!==q.ans) btns[ch].classList.add('wrong');
+    fb.className = 'quiz-feedback show '+(scores[idx]?'ok':'no');
+    fb.innerHTML = (scores[idx]?'✅ ':' ❌ ')+q.exp;
+  }
+
+  document.getElementById('btn-prev').disabled = idx===0;
+  const isLast = idx===questions.length-1;
+  const allDone = scores.filter(s=>s!==null).length===questions.length;
+  const bn = document.getElementById('btn-next');
+  if(isLast && allDone){ bn.textContent='Vedi risultato 🎯'; bn.disabled=false; }
+  else { bn.textContent='Avanti →'; bn.disabled=scores[idx]===null; }
+}
+
+function selectOpt(chosen,idx){
+  if(scores[idx]!==null) return;
+  answered[idx]=chosen;
+  const correct = chosen===questions[idx].ans;
+  scores[idx]=correct;
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b=>b.disabled=true);
+  btns[questions[idx].ans].classList.add('correct');
+  if(!correct) btns[chosen].classList.add('wrong');
+  const fb = document.getElementById('q-feedback');
+  fb.className = 'quiz-feedback show '+(correct?'ok':'no');
+  fb.innerHTML = (correct?'✅ Esatto! ':'❌ Sbagliato. ')+questions[idx].exp;
+  const isLast = idx===questions.length-1;
+  const allDone = scores.filter(s=>s!==null).length===questions.length;
+  const bn = document.getElementById('btn-next');
+  if(isLast&&allDone){ bn.textContent='Vedi risultato 🎯'; bn.disabled=false; }
+  else bn.disabled=false;
+}
+
+function nextQ(){
+  const isLast=current===questions.length-1;
+  const allDone=scores.filter(s=>s!==null).length===questions.length;
+  if(isLast&&allDone){ showScore(); return; }
+  if(current<questions.length-1){ current++; renderQ(current); }
+}
+function prevQ(){ if(current>0){ current--; renderQ(current); } }
+function showScore(){
+  document.getElementById('quiz-card').style.display='none';
+  document.getElementById('quiz-nav').style.display='none';
+  const total=scores.filter(s=>s===true).length;
+  document.getElementById('score-num').textContent=`${total}/20`;
+  let msg='';
+  if(total>=18) msg='Eccellente! Conosci il Carme 85 a fondo 🏆';
+  else if(total>=14) msg='Molto bene! Ottima padronanza del carme 👏';
+  else if(total>=10) msg='Sufficiente. Rileggi l\'analisi e riprova 📖';
+  else msg='Continua a studiare! Il carme merita un\'altra lettura 💪';
+  document.getElementById('score-msg').textContent=msg;
+  document.getElementById('score-panel').classList.add('show');
+}
+function resetQuiz(){
+  current=0; answered=[]; scores=new Array(20).fill(null);
+  document.getElementById('quiz-card').style.display='';
+  document.getElementById('quiz-nav').style.display='';
+  document.getElementById('score-panel').classList.remove('show');
+  renderQ(0);
+}
+renderQ(0);
+</script>
+</body>
+</html>
